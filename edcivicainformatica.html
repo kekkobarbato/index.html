@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Procedure Avanzate e Nuovi Scenari — Educazione Civica & Sicurezza IT</title>
+    <meta name="description" content="Presentazione interattiva fluida sui rischi informatici avanzati, smart working, LOTO e cyber-sicurezza come safety.">
+    <!-- Google Fonts: Plus Jakarta Sans per estetica premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           DESIGN SYSTEM: VARIABLES & RESET (Ultra-Fluid Cyberpunk Obsidian)
+           ============================================================ */
+        :root {
+            --bg-dark: hsl(222, 47%, 7%);
+            --bg-dark-accent: hsl(222, 47%, 4%);
+            
+            --primary-blue: hsl(190, 100%, 45%); /* Ciano */
+            --primary-blue-light: hsl(180, 100%, 55%);
+            --accent-teal: hsl(275, 90%, 50%); /* Viola */
+            --accent-teal-light: hsl(275, 90%, 70%);
+            --accent-orange: hsl(30, 100%, 45%); /* Arancione allarme */
+            --accent-orange-light: hsl(30, 100%, 60%);
+            
+            --text-dark: hsl(222, 47%, 95%);
+            --text-muted: hsl(222, 20%, 72%);
+            --text-light: hsl(0, 0%, 100%);
+            
+            /* Sfondo card solido per massimizzare la fluidità del rendering del browser */
+            --glass-bg: rgba(16, 20, 35, 0.97); 
+            --glass-border: rgba(6, 182, 212, 0.25);
+            --glass-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            
+            --radius-large: 20px;
+            --radius-medium: 14px;
+            --radius-small: 10px;
+            
+            /* Transizioni fulminee per feedback istantaneo */
+            --fast-transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --flip-transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Tema Chiaro */
+        [data-theme="light"] {
+            --bg-dark: hsl(210, 20%, 95%);
+            --bg-dark-accent: hsl(210, 20%, 88%);
+            --primary-blue: hsl(190, 95%, 35%);
+            --primary-blue-light: hsl(190, 95%, 45%);
+            --accent-teal: hsl(275, 80%, 40%);
+            --accent-teal-light: hsl(275, 80%, 55%);
+            --accent-orange: hsl(30, 95%, 40%);
+            --accent-orange-light: hsl(30, 95%, 50%);
+            --text-dark: hsl(222, 47%, 12%);
+            --text-muted: hsl(222, 20%, 35%);
+            --text-light: #000000;
+            --glass-bg: rgba(255, 255, 255, 0.98);
+            --glass-border: rgba(0, 0, 0, 0.12);
+            --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Tema ad Alto Contrasto */
+        [data-theme="contrast"] {
+            --bg-dark: #000000;
+            --bg-dark-accent: #000000;
+            --primary-blue: #00ffff;
+            --primary-blue-light: #00ffff;
+            --accent-teal: #ffff00;
+            --accent-teal-light: #ffff00;
+            --accent-orange: #ff00ff;
+            --accent-orange-light: #ff00ff;
+            --text-dark: #ffffff;
+            --text-muted: #ffffff;
+            --glass-bg: #000000;
+            --glass-border: #ffffff;
+            --glass-shadow: none;
+            --radius-large: 0px;
+            --radius-medium: 0px;
+            --radius-small: 0px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, var(--bg-dark) 0%, var(--bg-dark-accent) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Ambient Glow ultra-leggero e statico (previene cali di framerate) */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+        
+        [data-theme="contrast"] .ambient-glow {
+            display: none;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            mix-blend-mode: screen;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.4) 0%, transparent 75%);
+            top: -10%;
+            left: -5%;
+        }
+
+        .orb-2 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 75%);
+            bottom: -15%;
+            right: -5%;
+        }
+
+        /* ============================================================
+           HEADER BAR
+           ============================================================ */
+        header {
+            padding: 16px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-badge {
+            background: var(--primary-blue-light);
+            color: var(--bg-dark);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .app-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-dark);
+        }
+
+        .theme-selector {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3px;
+            border-radius: 10px;
+            gap: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--fast-transition);
+        }
+
+        .theme-btn.active {
+            background: var(--primary-blue-light);
+            color: var(--bg-dark);
+        }
+
+        /* ============================================================
+           MAIN SLIDE CONTAINER (Snappy Deck)
+           ============================================================ */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 30px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .deck-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 530px;
+            position: relative;
+        }
+
+        /* Slide Card: Snappy and light */
+        .slide-card {
+            position: absolute;
+            inset: 0;
+            background: var(--glass-bg);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-large);
+            box-shadow: var(--glass-shadow);
+            padding: 30px 36px;
+            display: flex;
+            gap: 30px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(15px);
+            transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+            z-index: 1;
+            will-change: transform, opacity;
+        }
+
+        .slide-card.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        /* Left Side: Content */
+        .slide-content {
+            flex: 1.25;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .slide-header {
+            margin-bottom: 8px;
+        }
+
+        .slide-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-blue-light);
+            margin-bottom: 4px;
+        }
+
+        .slide-badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--primary-blue-light);
+        }
+
+        .slide-title {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .slide-subtitle {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        /* Bullet list */
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bullet-item {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-small);
+            padding: 8px 12px;
+            cursor: default;
+            transition: var(--fast-transition);
+            will-change: transform;
+        }
+
+        .bullet-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(6, 182, 212, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .bullet-header-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .bullet-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .bullet-text {
+            font-size: 13px;
+            line-height: 1.35;
+            color: var(--text-dark);
+            flex: 1;
+        }
+
+        .bullet-text strong {
+            font-weight: 700;
+            color: var(--primary-blue-light);
+        }
+
+        .bullet-chevron {
+            display: none !important;
+        }
+
+        .bullet-detail {
+            display: block !important;
+            opacity: 0.85 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            font-size: 12.5px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            padding-left: 34px;
+            padding-top: 4px;
+            padding-bottom: 2px;
+        }
+
+        /* Keyword links */
+        .keyword-link {
+            color: var(--text-light);
+            font-weight: 800;
+            text-decoration: none;
+            background: rgba(6, 182, 212, 0.12);
+            border-bottom: 2.2px solid var(--primary-blue-light);
+            padding: 1px 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--fast-transition);
+            display: inline;
+        }
+
+        .keyword-link:hover {
+            color: var(--bg-dark);
+            background: var(--primary-blue-light);
+            box-shadow: 0 0 6px var(--primary-blue-light);
+        }
+
+        .law-badge-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--accent-orange);
+            color: var(--text-light);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: var(--fast-transition);
+            margin-left: 5px;
+        }
+
+        .law-badge-link:hover {
+            background: var(--accent-orange-light);
+            transform: translateY(-1px);
+        }
+
+        .slide-action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-pill {
+            background: var(--bg-dark-accent);
+            border: 1.5px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--primary-blue-light);
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--fast-transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .action-pill:hover {
+            border-color: var(--primary-blue-light);
+            background: var(--primary-blue-light);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Slide 1 index grid */
+        .interactive-index-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+            overflow-y: auto;
+            max-height: 240px;
+        }
+
+        .index-link-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--fast-transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .index-link-card:hover {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--text-light);
+            border-color: var(--accent-teal-light);
+            transform: translateY(-1px);
+        }
+
+        /* ============================================================
+           RIGHT SIDE: VISUAL DECK AND SNAP FLIP
+           ============================================================ */
+        .slide-visual {
+            flex: 0.85;
+            position: relative;
+            height: 100%;
+            perspective: 1000px;
+            transition: var(--fast-transition);
+            z-index: 5;
+        }
+
+        .slide-visual-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: var(--flip-transition);
+            border-radius: var(--radius-large);
+            will-change: transform;
+        }
+
+        .slide-visual.flipped .slide-visual-inner {
+            transform: rotateY(180deg);
+        }
+
+        .visual-front, .visual-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .visual-front {
+            z-index: 2;
+            transform: rotateY(0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .visual-back {
+            border-radius: var(--radius-large);
+            overflow: hidden;
+            transform: rotateY(180deg);
+            background: rgba(16, 20, 35, 0.99);
+            border: 2px solid var(--primary-blue-light);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .flip-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--bg-dark-accent);
+            color: var(--primary-blue-light);
+            border: 1.5px solid var(--primary-blue-light);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            z-index: 25;
+            transition: var(--fast-transition);
+        }
+
+        .flip-badge:hover {
+            transform: scale(1.05);
+            background: var(--primary-blue-light);
+            color: var(--bg-dark);
+        }
+
+        /* Clean rounded images (rendering-optimized corner shapes) */
+        .image-blob {
+            border-radius: var(--radius-large) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .slide-visual::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            background: radial-gradient(circle, var(--glow-color, var(--primary-blue-light)) 0%, transparent 70%);
+            opacity: 0.25;
+            filter: blur(20px);
+            z-index: -1;
+            pointer-events: none;
+            transition: var(--fast-transition);
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Simple overlay to blend with visual container */
+            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+            mask-image: radial-gradient(circle, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+        }
+
+        /* Hotspots */
+        .hotspot-container {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .image-hotspot {
+            position: absolute;
+            pointer-events: auto;
+            width: 32px;
+            height: 32px;
+            background: var(--bg-dark-accent);
+            color: var(--primary-blue-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1.5px solid var(--primary-blue-light);
+            transition: var(--fast-transition);
+            animation: pulseHotspot 2.5s infinite;
+        }
+
+        @keyframes pulseHotspot {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        .image-hotspot:hover {
+            transform: scale(1.15);
+            background: var(--accent-orange-light);
+            color: var(--text-light);
+            border-color: var(--text-light);
+        }
+
+        .image-hotspot::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 38px;
+            background: rgba(16, 20, 35, 0.95);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 5px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(4px);
+            transition: var(--fast-transition);
+            white-space: nowrap;
+            border: 1px solid var(--primary-blue-light);
+        }
+
+        .image-hotspot:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reaction-bar {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(16, 20, 35, 0.9);
+            padding: 4px 10px;
+            border-radius: 16px;
+            display: flex;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 20;
+        }
+
+        .reaction-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--fast-transition);
+        }
+
+        .reaction-btn:hover {
+            transform: scale(1.25) translateY(-2px);
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 32px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUpEmoji 1s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes floatUpEmoji {
+            0% { opacity: 1; transform: translateY(0) scale(0.7); }
+            100% { opacity: 0; transform: translateY(-120px) scale(1.1) rotate(var(--emoji-wobble-deg, 10deg)); }
+        }
+
+        /* ============================================================
+           FOOTER SYSTEM DOCK
+           ============================================================ */
+        footer {
+            padding: 10px 30px 20px;
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .ios-dock {
+            background: rgba(16, 20, 35, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px 18px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .dock-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--fast-transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .dock-btn:hover, .dock-btn.active {
+            color: var(--primary-blue-light);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .dock-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dock-btn::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 48px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(3px);
+            transition: var(--fast-transition);
+            border: 1px solid var(--primary-blue-light);
+        }
+
+        .dock-btn:hover::before {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dock-separator {
+            width: 1px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .slide-counter {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-dark);
+            min-width: 48px;
+            text-align: center;
+        }
+
+        /* ============================================================
+           INTERACTIVE WHITEBOARD CANVAS LAYER
+           ============================================================ */
+        .whiteboard-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 11, 25, 0.85);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .whiteboard-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #draw-canvas {
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        .canvas-toolbar {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(16, 20, 35, 0.95);
+            border: 1.5px solid var(--primary-blue-light);
+            padding: 6px 14px;
+            border-radius: 16px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            z-index: 1010;
+        }
+
+        .canvas-tool-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: white;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--fast-transition);
+        }
+
+        .canvas-tool-btn.active, .canvas-tool-btn:hover {
+            background: var(--primary-blue-light);
+            color: var(--bg-dark);
+        }
+
+        /* Autoplay Progress Bar */
+        .progress-bar-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3.5px;
+            background: rgba(255, 255, 255, 0.04);
+            z-index: 99;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-blue-light), var(--accent-teal-light));
+            transition: width 0.05s linear;
+        }
+
+        #laser-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ef4444;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ef4444, 0 0 16px #ef4444;
+            z-index: 99999;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        body.laser-active {
+            cursor: none !important;
+        }
+
+        /* ============================================================
+           DASHBOARD GRID OVERLAY
+           ============================================================ */
+        .dashboard-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 11, 25, 0.93);
+            z-index: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .dashboard-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .dashboard-panel {
+            width: 85%;
+            max-width: 860px;
+            max-height: 80vh;
+            background: rgba(16, 20, 35, 0.95);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-large);
+            padding: 20px 24px;
+            overflow-y: auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding-bottom: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #ef4444;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .thumb-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: var(--radius-medium);
+            padding: 8px;
+            cursor: pointer;
+            transition: var(--fast-transition);
+            text-align: center;
+        }
+
+        .thumb-card:hover, .thumb-card.active {
+            border-color: var(--primary-blue-light);
+            background: rgba(6, 182, 212, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .thumb-img {
+            aspect-ratio: 16/9;
+            background: rgba(0,0,0,0.25);
+            border-radius: var(--radius-small);
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .thumb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumb-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ============================================================
+           PRESENTER PANE VIEW
+           ============================================================ */
+        .presenter-pane {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 300px;
+            background: rgba(16, 20, 35, 0.98);
+            border-left: 2px solid var(--primary-blue-light);
+            z-index: 700;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+        }
+
+        .presenter-pane.active {
+            transform: translateX(0);
+        }
+
+        .pane-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding-bottom: 8px;
+        }
+
+        .pane-section-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-teal-light);
+            margin-bottom: 6px;
+        }
+
+        .note-box {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: var(--radius-small);
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--text-muted);
+            max-height: 160px;
+            overflow-y: auto;
+        }
+
+        #checklist-container {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: rgba(255,255,255,0.01);
+            padding: 5px 8px;
+            border-radius: 5px;
+            transition: var(--fast-transition);
+        }
+
+        .checklist-item:hover {
+            background: rgba(255,255,255,0.02);
+            color: var(--text-light);
+        }
+
+        .check-circle {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .checklist-item.checked .check-circle {
+            background: var(--primary-blue-light);
+            border-color: var(--primary-blue-light);
+            color: var(--bg-dark);
+        }
+
+        .checklist-item.checked .check-text {
+            text-decoration: line-through;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* ============================================================
+           IOS POPUPS SYSTEM
+           ============================================================ */
+        .ios-popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 11, 25, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease-out;
+        }
+
+        .ios-popup.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .ios-popup-card {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(16, 20, 35, 0.98);
+            border: 1.5px solid var(--primary-blue-light);
+            border-radius: var(--radius-large);
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            transform: scale(0.95);
+            transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .ios-popup.active .ios-popup-card {
+            transform: scale(1);
+        }
+
+        .popup-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary-blue-light);
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 6px;
+        }
+
+        .popup-body {
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .popup-close {
+            background: var(--primary-blue-light);
+            border: none;
+            color: var(--bg-dark);
+            padding: 8px 16px;
+            font-size: 12.5px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--fast-transition);
+        }
+
+        .popup-close:hover {
+            background: var(--accent-orange-light);
+            color: var(--text-light);
+        }
+
+        /* Responsive UI adjust */
+        @media (max-width: 1024px) {
+            .slide-card {
+                flex-direction: column;
+                height: auto;
+                max-height: 88vh;
+                overflow-y: auto;
+                padding: 20px;
+            }
+            .slide-visual {
+                height: 220px;
+                flex-shrink: 0;
+            }
+            .deck-container {
+                height: auto;
+                min-height: 480px;
+            }
+            main {
+                padding: 0 10px;
+            }
+            header {
+                padding: 10px 15px;
+            }
+            .slide-title {
+                font-size: 22px;
+            }
+        }
+        /* ============================================================
+           PRINT STYLE SHEET (Ctrl+P perfect layout)
+           ============================================================ */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+            body {
+                background: var(--bg-dark) !important;
+                color: var(--text-light) !important;
+                overflow: visible !important;
+                height: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .ambient-glow, header, footer, .ios-dock, .presenter-pane, .whiteboard-overlay, .canvas-toolbar, .progress-bar-container, .reaction-bar, .hotspot-container, .slide-action-row, .flip-badge {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                display: block !important;
+                height: auto !important;
+            }
+            .deck-container {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            .slide-card {
+                position: relative !important;
+                display: flex !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                transform: none !important;
+                page-break-after: always !important;
+                background: var(--glass-bg) !important;
+                border: 2px solid var(--glass-border) !important;
+                border-radius: var(--radius-large) !important;
+                box-shadow: none !important;
+                height: 100vh !important;
+                width: 100vw !important;
+                padding: 30px !important;
+                box-sizing: border-box !important;
+                flex-direction: row !important;
+                gap: 30px !important;
+            }
+            .slide-content {
+                flex: 1.25 !important;
+                overflow: hidden !important;
+            }
+            .slide-visual {
+                flex: 0.85 !important;
+                height: 100% !important;
+                display: block !important;
+            }
+            .slide-image {
+                height: 100% !important;
+                object-fit: cover !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Light Mesh Static Overlay (pre-calculated GPU friendly) -->
+    <div class="ambient-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div id="laser-dot"></div>
+
+    <!-- Autoplay Neon Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- ==================== HEADER BAR ==================== -->
+    <header>
+        <div class="logo-area">
+            <span class="logo-badge">SICUREZZA IT</span>
+            <h1 class="app-title">Procedure Avanzate & Scenari</h1>
+        </div>
+        <div class="theme-selector">
+            <button class="theme-btn active" id="theme-cyberpunk" onclick="setTheme('cyberpunk')">Cyberpunk</button>
+            <button class="theme-btn" id="theme-light" onclick="setTheme('light')">Light</button>
+            <button class="theme-btn" id="theme-contrast" onclick="setTheme('contrast')">Contrasto</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN PRESENTATION DECK (Exactly 9 Slides) ==================== -->
+    <main>
+        <div class="deck-container"            <!-- SLIDE 1: COPERTINA & INDICE INTERATTIVO -->
+            <div class="slide-card active" id="slide-0" style="--glow-color: var(--accent-teal-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Copertina</span>
+                        <h2 class="slide-title">Procedure Avanzate IT & Sicurezza</h2>
+                        <p class="slide-subtitle">Sviluppo consapevole, Lavoro Agile e Tutela Civica nei Nuovi Scenari del D.Lgs. 81/2008</p>
+                    </div>
+                    <div class="slide-body">
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600;">Seleziona una slide per navigare all'istante:</p>
+                        <div class="interactive-index-grid">
+                            <div class="index-link-card" onclick="goToSlide(1)"><span>1.</span> Near Miss & LOTO (Rack)</div>
+                            <div class="index-link-card" onclick="goToSlide(2)"><span>2.</span> Smart Working ed Ergonomia</div>
+                            <div class="index-link-card" onclick="goToSlide(3)"><span>3.</span> Agenti Biologici & CEM Server</div>
+                            <div class="index-link-card" onclick="goToSlide(4)"><span>4.</span> Obblighi, Sanzioni & Art. 20</div>
+                            <div class="index-link-card" onclick="goToSlide(5)"><span>5.</span> Le 10 Regole d'Oro IT</div>
+                            <div class="index-link-card" onclick="goToSlide(6)"><span>6.</span> Il DVR & Gerarchia Prevenzione</div>
+                            <div class="index-link-card" onclick="goToSlide(7)"><span>7.</span> Layout Lab, UPS & Incendi IT</div>
+                            <div class="index-link-card" onclick="goToSlide(8)"><span>8.</span> Cyber-Sicurezza come "Safety"</div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="nextSlide()">Inizia Presentazione 🚀</span>
+                        <span class="action-pill" style="border-color: var(--accent-orange-light);" onclick="openRiskCalculator()">Calcola R=PxG 🧮</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Info Deck</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide1.png" alt="Copertina" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 35%; left: 45%;" data-label="Naviga al Near Miss" onclick="goToSlide(1)">⚠️</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-teal-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-teal-light);">📌 OBIETTIVO DEL PERCORSO</h4>
+                            <div style="font-size:12px; line-height:1.4; display:flex; flex-direction:column; gap:8px;">
+                                <p>Fornire ai tecnici e programmatori del futuro le competenze per muoversi in sicurezza nei Data Center ed uffici moderni.</p>
+                                <p><em>Ottimizzata per fluidità totale: usa i link attivi (.keyword-link) per saltare tra gli argomenti al volo!</em></p>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center;" onclick="nextSlide()">Avvia 🚀</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🚀')">🚀</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🧠')">🧠</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: NEAR MISS & PROCEDURA LOTO -->
+            <div class="slide-card" id="slide-1" style="--glow-color: var(--accent-orange-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Moduli 13 & 15</span>
+                        <h2 class="slide-title">Near Miss & Procedura LOTO</h2>
+                        <p class="slide-subtitle">Prevenzione attiva e sicurezza nella manutenzione rack</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">⚠️</span>
+                                    <span class="bullet-text"><strong>Near Miss:</strong> Quasi-incidente evitato per caso.</span>
+                                </div>
+                                <div class="bullet-detail">Un server che scivola dalle guide rack senza ferire nessuno è un Near Miss. Va segnalato subito per rimuovere la causa d'inciampo! *(Vedi <a href="javascript:goToSlide(6)" class="keyword-link">Il DVR</a>)*</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🔒</span>
+                                    <span class="bullet-text"><strong>Lockout (LOTO):</strong> Blocco fisico dell'alimentazione.</span>
+                                </div>
+                                <div class="bullet-detail">Isola le fonti elettriche del rack con un lucchetto personale durante le manutenzioni. Tieni tu la chiave per escludere riaccensioni accidentali.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🏷️</span>
+                                    <span class="bullet-text"><strong>Tagout (LOTO):</strong> Cartellino di avviso visivo.</span>
+                                </div>
+                                <div class="bullet-detail">Applica al lucchetto un cartellino visibile con nome dell'operatore, data e tipo di lavoro in corso. Nessuno deve ricollegare la linea fino al termine.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" onclick="goToSlide(6)">Gerarchia Misure 🔼</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Heinrich & LOTO</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide5.png" alt="Near Miss & LOTO" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 40%; left: 35%;" data-label="Lucchetto LOTO" onclick="openPopup('🔒 Lucchetto LOTO','Il lucchetto LOTO (tipicamente rosso) blocca il sezionatore di rete in posizione OFF. La chiave fisica resta in tasca all\'operatore per escludere folgorazioni.')">🔒</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-orange-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-orange-light);">🔺 LA PIRAMIDE DI HEINRICH</h4>
+                            <div style="font-size:11.5px; line-height:1.4; display:flex; flex-direction:column; gap:6px;">
+                                <p>La statistica della sicurezza dimostra che per ogni infortunio mortale al vertice si verificano:</p>
+                                <ul style="padding-left:18px;">
+                                    <li><strong>29 infortuni minori</strong> (con giorni di mutua).</li>
+                                    <li><strong>300 mancati infortuni (Near Miss)</strong>.</li>
+                                </ul>
+                                <p><em>Risolvendo le cause dei 300 quasi-incidenti si annulla statisticamente la probabilità dell'incidente grave!</em></p>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center; background:var(--accent-orange); color:white;" onclick="goToSlide(6)">Vedi il DVR 📂</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('⚠️')">⚠️</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🔒')">🔒</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: SMART WORKING E LAVORO AGILE -->
+            <div class="slide-card" id="slide-2" style="--glow-color: var(--primary-blue-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Modulo 14</span>
+                        <h2 class="slide-title">Smart Working e Lavoro Agile</h2>
+                        <p class="slide-subtitle">La sicurezza fisica, ergonomica e mentale nella postazione remota</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">⚖️</span>
+                                    <span class="bullet-text"><strong>Legge 81/2017 & Obblighi:</strong> Responsabilità condivisa.</span>
+                                </div>
+                                <div class="bullet-detail">Il datore di lavoro fornisce l'informativa scritta periodica sui rischi domestici, mentre il lavoratore ha l'obbligo civile di cooperare configurando spazi sani.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🛋️</span>
+                                    <span class="bullet-text"><strong>Ergonomia Domestica:</strong> No al lavoro fisso da divano.</span>
+                                </div>
+                                <div class="bullet-detail">Lavorare stabilmente su divani o tavoli da cucina causa gravi danni posturali. Usa sempre sedie ergonomiche regolabili EN 1335 e monitor ad altezza occhi. *(Vedi <a href="javascript:goToSlide(5)" class="keyword-link">Le Regole d'Oro</a>)*</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🔌</span>
+                                    <span class="bullet-text"><strong>Diritto alla Disconnessione:</strong> Stop al tecnostress.</span>
+                                </div>
+                                <div class="bullet-detail">Diritto fondamentale di spegnere i dispositivi di lavoro e non rispondere alle email al di fuori dell'orario contrattuale, prevenendo tecnostress, isolamento e burnout.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" onclick="goToSlide(5)">10 Regole d'Oro 🏆</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Setup Postazione</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide3.png" alt="Smart Working" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 30%; left: 60%;" data-label="Disconnessione" onclick="openPopup('🔌 Disconnessione attiva','Misura di prevenzione primaria contro il tecnostress. Rende nullo l\'obbligo di reperibilità logica al di fuori dell\'orario di lavoro per garantire il corretto riposo.')">🔌</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--primary-blue-light); padding-bottom:6px; margin-bottom:10px; color:var(--primary-blue-light);">🏠 SETUP COMPATIBILE DA CASA</h4>
+                            <div style="font-size:11.5px; line-height:1.4; display:flex; flex-direction:column; gap:6px;">
+                                <p>Criteri d'ergonomia essenziali per postazioni remote:</p>
+                                <ul style="padding-left:18px; display:flex; flex-direction:column; gap:3px;">
+                                    <li><strong>Tavolo:</strong> Profondità minima 80 cm, stabile.</li>
+                                    <li><strong>Sedia:</strong> Girevole, regolabile, con supporto lombare.</li>
+                                    <li><strong>Schermo:</strong> Posizionato di fronte, altezza occhi.</li>
+                                    <li><strong>Pausa:</strong> 15 minuti di interruzione ogni 2 ore di lavoro.</li>
+                                </ul>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center;" onclick="goToSlide(5)">Regole d'Oro 🏆</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🏠')">🏠</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🛋️')">🛋️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: IGIENE POSTAZIONE & CAMPI ELETTROMAGNETICI -->
+            <div class="slide-card" id="slide-3" style="--glow-color: var(--accent-teal-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Moduli 16 & 17</span>
+                        <h2 class="slide-title">Igiene Postazione & CEM Server</h2>
+                        <p class="slide-subtitle">La tutela dagli agenti biologici in ufficio e radiazioni CEM in sala server</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🦠</span>
+                                    <span class="bullet-text"><strong>Tastiera & Mouse:</strong> Veicoli biologici ad altissima carica.</span>
+                                </div>
+                                <div class="bullet-detail">Accumulano batteri più di una tavoletta WC. Evita assolutamente di mangiare sulla scrivania per non alimentare funghi e patogeni sotto i tasti del PC.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🧼</span>
+                                    <span class="bullet-text"><strong>Igiene e Aerazione:</strong> Pulizia periodica e ricambio d'aria.</span>
+                                </div>
+                                <div class="bullet-detail">Igienizza tastiere e mouse con microfibra e spray alcolico (a PC spento). Apri regolarmente le finestre per ridurre la concentrazione di aerosol nei locali.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">📡</span>
+                                    <span class="bullet-text"><strong>Campi Elettromagnetici (CEM):</strong> Onde non ionizzanti.</span>
+                                </div>
+                                <div class="bullet-detail">Generati da UPS industriali e Wi-Fi ad alta frequenza. Rispetta sempre le distanze minime di sicurezza, in particolare dal retro aperto dei rack alimentati. *(Vedi <a href="javascript:goToSlide(7)" class="keyword-link">UPS e Layout</a>)*</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" onclick="goToSlide(4)">Obblighi e Sanzioni ⚖️</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Dati Clinici & CEM</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide6.png" alt="Igiene & CEM" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 50%; left: 50%;" data-label="Igiene tastiera" onclick="openPopup('🧼 Sanificazione hardware','Disinfettare tastiera e mouse spruzzando il detergente alcolico sul panno, mai direttamente sui circuiti del computer per scongiurare danni e shock elettrico.')">🧼</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-teal-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-teal-light);">📊 CONTAMINAZIONE BIOLOGICA E CEM</h4>
+                            <div style="font-size:11px; line-height:1.35; display:flex; flex-direction:column; gap:6px;">
+                                <p><strong>Contaminazione Batterica (CFU/in²):</strong></p>
+                                <p style="color:#ef4444; font-weight:700; margin-bottom:4px;">Tastiera d'ufficio: ~3,200 CFU | Mouse: ~1,600 CFU | WC: ~50 CFU</p>
+                                <p><strong>Campi Elettromagnetici (CEM):</strong></p>
+                                <p style="color:var(--primary-blue-light);">Radiazioni non ionizzanti da UPS a 50Hz. Obbligo del datore di valutare l'esposizione per prevenire alterazioni termiche nei tecnici.</p>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center; background:var(--accent-teal); color:white;" onclick="goToSlide(4)">Sanzioni e Legge ⚖️</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🧼')">🧼</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('📡')">📡</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: OBBLIGHI, SANZIONI ED EDUCAZIONE CIVICA -->
+            <div class="slide-card" id="slide-4" style="--glow-color: var(--accent-orange-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Modulo 18 & Art. 20 — Ed. Civica</span>
+                        <h2 class="slide-title">Obblighi, Sanzioni & Art. 20</h2>
+                        <p class="slide-subtitle">La responsabilità civile e penale del lavoratore nel Testo Unico</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">⚖️</span>
+                                    <span class="bullet-text"><strong>Sanzioni Dipendenti:</strong> Responsabilità personale.</span>
+                                </div>
+                                <div class="bullet-detail">Il dipendente che rifiuta i DPI o rimuove le protezioni rischia multe pecuniarie o l'arresto penale per colpa grave. La sicurezza scolastica e lavorativa è un dovere condiviso. *(Vedi <a href="javascript:goToSlide(6)" class="keyword-link"> DVR e Misure</a>)*</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🌀</span>
+                                    <span class="bullet-text"><strong>Art. 20: Divieto di Manomissione.</strong></span>
+                                </div>
+                                <div class="bullet-detail">È vietato smontare griglie dei PC, escludere interruttori o disattivare messe a terra. Qualsiasi manomissione ingiustificata comporta sanzioni disciplinari gravi fino al licenziamento.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">📢</span>
+                                    <span class="bullet-text"><strong>Doveri Attivi:</strong> Segnalazione ed esami.</span>
+                                </div>
+                                <div class="bullet-detail">Segnala subito guasti elettrici o prese rotte all'RSPP o ai docenti. Sottoponiti a sorveglianza sanitaria se prescritto e non eseguire mai riparazioni elettriche arbitrarie.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" onclick="goToSlide(5)">Regole d'Oro 🏆</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Dati Sanzioni</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide8.png" alt="Obblighi & Sanzioni" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 55%; left: 45%;" data-label="Art. 20 D.Lgs 81/08" onclick="openPopup('⚖️ Doveri del dipendente','L\'Articolo 20 impone ad ogni lavoratore di prendersi cura della propria salute e sicurezza e di quella dei colleghi. La sicurezza è un obbligo di legge condiviso, non solo del datore di lavoro.')">⚖️</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-orange-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-orange-light);">⚖️ SANZIONI APPLICABILI (D.LGS 81/08)</h4>
+                            <div style="font-size:11.5px; line-height:1.4; display:flex; flex-direction:column; gap:6px;">
+                                <table style="width:100%; border-collapse:collapse; font-size:10.5px;">
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.1); font-weight:700;">
+                                        <td>Soggetto</td>
+                                        <td>Violazione</td>
+                                        <td>Sanzione</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                                        <td><strong>Lavoratore</strong></td>
+                                        <td>No DPI / Manomissioni</td>
+                                        <td style="color:#ef4444;">Arresto fino 1 mese o multa 200€-600€</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Datore</strong></td>
+                                        <td>Mancato DVR</td>
+                                        <td style="color:#ef4444;">Arresto 3-6 mesi o multa 2.500€-6.400€</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center; background:var(--accent-orange); color:white;" onclick="goToSlide(5)">Le 10 Regole d'Oro 🏆</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('⚖️')">⚖️</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('👮')">👮</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: LE 10 REGOLE D'ORO DELL'INFORMATICO -->
+            <div class="slide-card" id="slide-5" style="--glow-color: var(--accent-orange-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">🏆 Codice di Condotta</span>
+                        <h2 class="slide-title">Le Regole d'Oro dell'Informatico</h2>
+                        <p class="slide-subtitle">Il decalogo essenziale da applicare quotidianamente in aula e in ufficio</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list" style="gap: 6px;">
+                            <div class="bullet-item" style="padding: 6px 12px;">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon" style="width:20px; height:20px; font-size:10px;">⚡</span>
+                                    <span class="bullet-text" style="font-size:12px;"><strong>Regole 1-4: Postazione e Salute Fisica.</strong></span>
+                                </div>
+                                <div class="bullet-detail" style="font-size:11.5px;">1. Non improvvisarti elettricista. 2. Ordina i cavi a terra per evitare inciampi. 3. Regola altezza di sedia e schermo. 4. Pausa VDT obbligatoria di 15 min ogni 2 ore.</div>
+                            </div>
+                            <div class="bullet-item" style="padding: 6px 12px;">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon" style="width:20px; height:20px; font-size:10px;">🔌</span>
+                                    <span class="bullet-text" style="font-size:12px;"><strong>Regole 5-7: Spazi Comuni ed Hardware.</strong></span>
+                                </div>
+                                <div class="bullet-detail" style="font-size:11.5px;">5. Tieni liquidi e bibite lontani dalla scrivania. 6. Lascia le uscite di sicurezza sempre sgombre da imballaggi. 7. Smaltisci l'hardware obsoleto a norma RAEE.</div>
+                            </div>
+                            <div class="bullet-item" style="padding: 6px 12px;">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon" style="width:20px; height:20px; font-size:10px;">🔒</span>
+                                    <span class="bullet-text" style="font-size:12px;"><strong>Regole 8-10: Cyber-Igiene e Stress.</strong></span>
+                                </div>
+                                <div class="bullet-detail" style="font-size:11.5px;">8. Custodisci le password in modo sicuro (no post-it). 9. Segnala tempestivamente prese allentate o guasti. 10. Evita il sovraccarico cognitivo e tutelati dallo stress.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" onclick="goToSlide(6)">Il DVR nell'IT 📂</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Regolamento Esteso</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide9.png" alt="Le 10 Regole d'Oro" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 45%; left: 55%;" data-label="Pausa VDT" onclick="openPopup('🖥️ Pausa VDT 15 min','La legge impone 15 minuti di pausa ogni 120 minuti di uso continuo di videoterminali. Serve a rilassare i muscoli oculari e prevenire disturbi posturali.')">🖥️</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-orange-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-orange-light);">🏆 IL DECALOGO DELL'INFORMATICO</h4>
+                            <div style="font-size:10px; line-height:1.35; display:flex; flex-direction:column; gap:2px;">
+                                <p><strong>1. Non fare l'elettricista</strong> se non abilitato.</p>
+                                <p><strong>2. Ordina i cavi</strong> a terra (evita cadute).</p>
+                                <p><strong>3. Regola sedia e monitor</strong> prima di avviare.</p>
+                                <p><strong>4. Pausa VDT obbligatoria</strong> 15 min ogni 2 ore.</p>
+                                <p><strong>5. Niente liquidi</strong> a contatto con hardware.</p>
+                                <p><strong>6. Uscite di emergenza sgombre</strong> da PC vecchi.</p>
+                                <p><strong>7. Smaltimento RAEE</strong> differenziato a norma.</p>
+                                <p><strong>8. Password sicure</strong> custodite con cura.</p>
+                                <p><strong>9. Segnala guasti</strong> a docenti o RSPP all'istante.</p>
+                                <p><strong>10. Prendi cura della mente:</strong> lo stress è salute.</p>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center; background:var(--accent-orange); color:white;" onclick="goToSlide(6)">Vedi il DVR 📂</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🏆')">🏆</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('💻')">💻</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: IL DVR & GERARCHIA DELLE MISURE DI PREVENZIONE -->
+            <div class="slide-card" id="slide-6" style="--glow-color: var(--primary-blue-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Moduli 19 & 20</span>
+                        <h2 class="slide-title">Il DVR & Gerarchia delle Misure</h2>
+                        <p class="slide-subtitle">Il documento aziendale primario e le priorità legali della prevenzione IT</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">📂</span>
+                                    <span class="bullet-text"><strong>Il DVR:</strong> La mappa aziendale dei pericoli.</span>
+                                </div>
+                                <div class="bullet-detail">Analizza tutti i rischi del luogo di lavoro (messa a terra dei rack, rumorosità, ergonomia). Deve essere aggiornato ad ogni novità tecnologica ed è consultabile dal personale.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🏢</span>
+                                    <span class="bullet-text"><strong>Misure di Prevenzione:</strong> Eliminazione e DPC.</span>
+                                </div>
+                                <div class="bullet-detail">Privilegia l'eliminazione del pericolo (es. server silenziosi e freschi) o le misure di Protezione Collettiva (DPC) come il condizionamento termico centralizzato della sala server.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🎧</span>
+                                    <span class="bullet-text"><strong>DPI (Protezione Individuale):</strong> L'estrema barriera.</span>
+                                </div>
+                                <div class="bullet-detail">I DPI (come le cuffie antirumore per operatori di sale server) sono obbligatori per legge solo quando è impossibile eliminare il rischio con le protezioni collettive.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" style="border-color: var(--accent-orange-light);" onclick="openRiskCalculator()">Calcola R=PxG 🧮</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Piramide Prevenzione</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide2.png" alt="DVR & Gerarchia" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 40%; left: 50%;" data-label="Messa a terra rack" onclick="openPopup('⚡ Verifiche messa a terra','Gli armadi rack metallici contenenti apparati elettrici devono essere ispezionati periodicamente a DVR per escludere correnti di contatto letali.')">⚡</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--primary-blue-light); padding-bottom:6px; margin-bottom:10px; color:var(--primary-blue-light);">🔺 LA GERARCHIA D.LGS. 81/08</h4>
+                            <div style="font-size:11.5px; line-height:1.4; display:flex; flex-direction:column; gap:4px;">
+                                <p>Ordine di priorità imposto dalle direttive europee:</p>
+                                <ol style="padding-left:18px; display:flex; flex-direction:column; gap:3px;">
+                                    <li><strong>Eliminazione</strong> del pericolo.</li>
+                                    <li><strong>Sostituzione</strong> con soluzioni sicure.</li>
+                                    <li><strong>Protezione Collettiva (DPC)</strong> (isolamento acustico).</li>
+                                    <li><strong>Protezione Individuale (DPI)</strong> (tappi cuffie).</li>
+                                </ol>
+                                <p style="font-weight:600; color:var(--accent-orange-light); font-size:10.5px;">*Nota: I DPI sono l'estrema risorsa del sistema sicurezza!</p>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center;" onclick="goToSlide(7)">Layout, UPS & Incendi IT 🧯</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('📂')">📂</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🔼')">🔼</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: LAYOUT LABORATORIO, VIE DI FUGA, UPS & INCENDI IT -->
+            <div class="slide-card" id="slide-7" style="--glow-color: var(--accent-teal-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Moduli 21, 22 & 23</span>
+                        <h2 class="slide-title">Layout Lab, UPS & Incendi IT</h2>
+                        <p class="slide-subtitle">Gestione spazi a norma, rischi batterie/UPS e antincendio hardware</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">♿</span>
+                                    <span class="bullet-text"><strong>Layout e Canaline:</strong> Vie di fuga sgombre.</span>
+                                </div>
+                                <div class="bullet-detail">Proteggi tutti i cavi a terra con canaline antinciampo gommate. Mantieni i corridoi sgombri per l'evacuazione rapida, garantendo l'accessibilità per le sedie a rotelle.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🔋</span>
+                                    <span class="bullet-text"><strong>Movimentazione & Batterie:</strong> Rischi fisici e chimici.</span>
+                                </div>
+                                <div class="bullet-detail">Gli UPS e i server sono molto pesanti: sollevali in coppia per prevenire ernie. Attenzione al rischio di thermal runaway (litio) o rilascio di vapori acidi dalle batterie. *(Vedi <a href="javascript:goToSlide(1)" class="keyword-link">Near Miss e LOTO</a>)*</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🧯</span>
+                                    <span class="bullet-text"><strong>Antincendio IT:</strong> Estinzione con CO2.</span>
+                                </div>
+                                <div class="bullet-detail">Spegni i fuochi da corto circuito su hardware per soffocamento con estintori ad anidride carbonica (CO2). L'uso di acqua è vietato perché provoca folgorazione ed esplosioni.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Indice 🏠</span>
+                        <span class="action-pill" onclick="goToSlide(8)">Cyber-Sicurezza come Safety 🛡️</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Tabella Spegnimento</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide4.png" alt="Layout, UPS & Incendi" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 55%; left: 40%;" data-label="Estintore CO2" onclick="openPopup('🧯 Uso corretto CO2','Gli estintori a CO2 scaricano anidride carbonica a circa -78°C. Rimuovono l\'ossigeno per soffocamento. Tenere le mani lontane dal cono per evitare ustioni da congelamento.')">🧯</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-teal-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-teal-light);">🧯 ESTINZIONE INCENDI HARDWARE</h4>
+                            <div style="font-size:11px; line-height:1.4; display:flex; flex-direction:column; gap:6px;">
+                                <p>Metodologie antincendio per uffici e laboratori IT:</p>
+                                <ul style="padding-left:18px; display:flex; flex-direction:column; gap:3px;">
+                                    <li><strong>Estintore CO2:</strong> Soffocamento sicuro, zero residui liquidi o corrosivi. <em>La scelta ideale.</em></li>
+                                    <li><strong>Vietata Acqua:</strong> Conduce scariche elettriche letali ed avvia esplosioni di silicio.</li>
+                                    <li><strong>Vietata Polvere:</strong> La polvere chimica distrugge le schede madri permanentemente.</li>
+                                </ul>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center; background:var(--accent-teal); color:white;" onclick="goToSlide(8)">Cyber-Sicurezza come Safety 🛡️</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🧯')">🧯</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🔋')">🔋</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: CYBER-SICUREZZA COME "SAFETY" CIVICA -->
+            <div class="slide-card" id="slide-8" style="--glow-color: var(--accent-teal-light);">
+                <div class="slide-content">
+                    <div class="slide-header">
+                        <span class="slide-badge">Modulo 25 — Oltre i Dati</span>
+                        <h2 class="slide-title">Cyber-Sicurezza come "Safety"</h2>
+                        <p class="slide-subtitle">La convergenza tra codice logico protetto e salvaguardia della vita umana</p>
+                    </div>
+                    <div class="slide-body">
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🔥</span>
+                                    <span class="bullet-text"><strong>Rischio Fisico da Software:</strong> Sovraccarico e incendi.</span>
+                                </div>
+                                <div class="bullet-detail">Un attacco malware che altera il controllo delle ventole e disattiva i sensori termici può surriscaldare il silicio dei rack fino ad innescare un vero incendio fisico (Safety).</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🏥</span>
+                                    <span class="bullet-text"><strong>Ransomware in Ospedale:</strong> Bloccare i salvavita.</span>
+                                </div>
+                                <div class="bullet-detail">Criptare i database degli ospedali non è solo un furto di dati: bloccando cartelle cliniche e dispositivi medici di terapia intensiva mette a rischio diretto la vita dei pazienti.</div>
+                            </div>
+                            <div class="bullet-item">
+                                <div class="bullet-header-row">
+                                    <span class="bullet-icon">🛡️</span>
+                                    <span class="bullet-text"><strong>Dovere Civico del Programmatore:</strong> Codice sicuro.</span>
+                                </div>
+                                <div class="bullet-detail">Scrivere codice privo di bug logici e aderire agli standard OWASP non serve solo a difendere database, ma è un dovere civile di tutela della salute pubblica e della sicurezza fisica collettiva.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-action-row">
+                        <span class="action-pill" onclick="goToSlide(0)">Torna all'Inizio 🏠</span>
+                        <span class="action-pill" style="border-color: var(--accent-orange-light);" onclick="openRiskCalculator()">Calcola R=PxG 🧮</span>
+                    </div>
+                </div>
+                <div class="slide-visual">
+                    <div class="flip-badge" onclick="toggleFlip(this)">🔄 Casi di Studio</div>
+                    <div class="slide-visual-inner">
+                        <div class="visual-front">
+                            <img src="assets/slide1.png" alt="Cyber-Safety" class="slide-image image-blob">
+                            <div class="hotspot-container">
+                                <div class="image-hotspot" style="top: 40%; left: 45%;" data-label="Secure Coding" onclick="openPopup('🛡️ Validazione OWASP','Scrivere codice protetto impedisce attacchi di SQL Injection o Buffer Overflow in grado di fermare sistemi di controllo industriale fisici.')">🛡️</div>
+                            </div>
+                        </div>
+                        <div class="visual-back">
+                            <h4 style="font-size:16px; font-weight:800; border-bottom:1.5px solid var(--accent-teal-light); padding-bottom:6px; margin-bottom:10px; color:var(--accent-teal-light);">📊 CONVERGENZA SAFETY-SECURITY</h4>
+                            <div style="font-size:11px; line-height:1.4; display:flex; flex-direction:column; gap:6px;">
+                                <p>Casi storici documentati di impatto fisico da codice:</p>
+                                <table style="width:100%; border-collapse:collapse; font-size:10px;">
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.1); font-weight:700;">
+                                        <td>Attacco</td>
+                                        <td>Bersaglio</td>
+                                        <td>Impatto Fisico</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                                        <td style="color:#ef4444; font-weight:700;">Stuxnet</td>
+                                        <td>PLC Centrifughe</td>
+                                        <td>Autodistruzione e fumo meccanico</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="color:#ef4444; font-weight:700;">WannaCry</td>
+                                        <td>Sistemi NHS UK</td>
+                                        <td>Blocco terapie intensive in ospedale</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <button class="action-pill" style="margin-top: 10px; width: 100%; justify-content: center; background:var(--accent-teal); color:white;" onclick="goToSlide(0)">Torna all'Inizio 🏠</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🛡️')">🛡️</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🏥')">🏥</button>
+                    </div>
+                </div>
+            </div>ntent: center; background:var(--accent-teal); color:white;" onclick="goToSlide(0)">Torna all'Inizio 🏠</button>
+                        </div>
+                    </div>
+                    <div class="reaction-bar">
+                        <button class="reaction-btn" onclick="spawnEmoji('🛡️')">🛡️</button>
+                        <button class="reaction-btn" onclick="spawnEmoji('🏥')">🏥</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===== FOOTER NAVIGATION & CONTROL DOCK ===== -->
+    <footer>
+        <div class="ios-dock">
+            <button class="dock-btn" onclick="prevSlide()" data-tooltip="Slide Precedente">
+                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="slide-counter" id="slide-counter-display">1 / 9</div>
+            <button class="dock-btn" onclick="nextSlide()" data-tooltip="Slide Successiva">
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            
+            <div class="dock-separator"></div>
+
+            <button class="dock-btn" onclick="toggleDashboard()" data-tooltip="Panoramica Slide" id="btn-grid">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </button>
+            <button class="dock-btn" onclick="togglePresenterPane()" data-tooltip="Presenter View" id="btn-speaker">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </button>
+            <button class="dock-btn" onclick="toggleLaserPointer()" data-tooltip="Puntatore Laser" id="btn-laser">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+            <button class="dock-btn" onclick="toggleWhiteboard()" data-tooltip="Lavagna" id="btn-draw">
+                <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </button>
+            <button class="dock-btn" onclick="speakSlideText()" data-tooltip="Narratore Vocale">
+                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <button class="dock-btn" onclick="toggleAutoplay()" data-tooltip="Auto-Play" id="btn-play">
+                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </button>
+            <button class="dock-btn" onclick="window.print()" data-tooltip="Stampa / Esporta PDF">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ===== OVERLAY: SLIDE GRID SELECTOR (DASHBOARD) ===== -->
+    <div class="dashboard-overlay" id="dashboard-overlay" onclick="toggleDashboard()">
+        <div class="dashboard-panel" onclick="event.stopPropagation()">
+            <div class="dashboard-header">
+                <h3 class="app-title" style="font-size:24px;">Panoramica Presentazione</h3>
+                <button class="close-btn" onclick="toggleDashboard()">✕</button>
+            </div>
+            <div class="dashboard-grid" id="dashboard-grid">
+                <!-- Dynamically rendered slide thumbnails -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== OVERLAY: PRESENTER SIDEBAR PANE ===== -->
+    <div class="presenter-pane" id="presenter-pane">
+        <div class="pane-header">
+            <h3 class="app-title" style="font-size:16px;">Presenter View</h3>
+            <button class="close-btn" onclick="togglePresenterPane()">✕</button>
+        </div>
+        <div class="pane-body">
+            <div>
+                <h4 class="pane-section-title">Note del Relatore</h4>
+                <div class="note-box" id="speaker-notes">
+                    Note per la slide attiva caricate dinamicamente.
+                </div>
+            </div>
+            <div>
+                <h4 class="pane-section-title">Checklist Concetti Chiave</h4>
+                <div id="checklist-container">
+                    <!-- Interactive checklist loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== OVERLAY: DRAWING CANVAS (WHITEBOARD) ===== -->
+    <div class="whiteboard-overlay" id="whiteboard-overlay">
+        <div class="canvas-toolbar">
+            <button class="canvas-tool-btn active" onclick="setDrawColor('hsl(190, 100%, 55%)')">Ciano Neon</button>
+            <button class="canvas-tool-btn" onclick="setDrawColor('hsl(275, 90%, 70%)')">Viola Neon</button>
+            <button class="canvas-tool-btn" onclick="setDrawColor('hsl(30, 100%, 60%)')">Arancione Allarme</button>
+            <button class="canvas-tool-btn" onclick="clearCanvas()" style="background:#ff4a4a; color:white; border:none;">Cancella Tutto</button>
+            <button class="canvas-tool-btn" onclick="toggleWhiteboard()" style="background:#333; color:white; border:none;">Chiudi Lavagna</button>
+        </div>
+        <canvas id="draw-canvas"></canvas>
+    </div>
+
+    <!-- ===== OVERLAY: MODAL POPUPS ===== -->
+    <div class="ios-popup" id="ios-popup-container" onclick="closePopup()">
+        <div class="ios-popup-card" onclick="event.stopPropagation()">
+            <h3 class="popup-title" id="popup-title-text">Informazione Sicurezza</h3>
+            <div class="popup-body" id="popup-body-content">Contenuto...</div>
+            <button class="popup-close" onclick="closePopup()">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         PRESENTATION APPLICATION LOGIC (Javascript Engine)
+         ============================================================ */ -->
+    <script>
+        // State variables
+        let currentSlideIndex = 0;
+        const totalSlides = 9; // Exactly 9 slides
+        let laserActive = false;
+        let whiteboardActive = false;
+        let autoplayInterval = null;
+        let autoplayDuration = 8000; // 8 seconds per slide
+        let autoplayStart = 0;
+        let autoplayElapsed = 0;
+        let progressAnimation = null;
+
+        // Slide images for self-contained offline embedding
+        const slideImages = [
+            "assets/slide1.png",
+            "assets/slide2.png",
+            "assets/slide3.png",
+            "assets/slide4.png",
+            "assets/slide5.png",
+            "assets/slide6.png",
+            "assets/slide7.png",
+            "assets/slide8.png",
+            "assets/slide9.png"
+        ];
+        
+        // Checklist data for each of the 9 slides
+        const slideChecklists = [
+            ["Presentare gli obiettivi generali", "Mostrare la struttura delle 9 slide", "Incoraggiare l'uso di link interattivi"],
+            ["Definire il Near Miss statisticamente", "Spiegare la parte fisica del Lockout (Lucchetto)", "Illustrare la parte visiva del Tagout (Cartellino)"],
+            ["Inquadrare la Legge 81/2017 nello Smart Working", "Evidenziare i rischi ergonomici domestici", "Discutere il diritto alla disconnessione"],
+            ["Discutere la contaminazione di tastiere e mouse", "Rilevare il divieto di consumo alimenti a bordo macchina", "Stabilire le distanze precauzionali dai rack"],
+            ["Inquadrare le sanzioni amministrative pecuniarie", "Analizzare le conseguenze penali personali", "Descrivere i doveri dell'Articolo 20"],
+            ["Esporre i rischi elettrici e di inciampo cavi", "Analizzare la postura e le pause VDT obbligatorie", "Enfatizzare la sicurezza password ed uscite"],
+            ["Definire il ruolo legale e preventivo del DVR", "Spiegare la scala di prevenzione DPC/DPI", "Sottolineare che i DPI costituiscono l'ultima risorsa legale"],
+            ["Illustrare la posa e la protezione dei cavi a terra", "Prevenire gli infortuni da sollevamento UPS", "Chiarire il divieto assoluto dell'uso di acqua nei laboratori IT"],
+            ["Descrivere incendi fisici causati da malware a sensori", "Analizzare i rischi reali di attacchi ransomware sanitari", "Affermare il secure coding come dovere civico ed etico"]
+        ];
+
+        // Speaker notes data for all 9 slides
+        const speakerNotes = [
+            "SLIDE 1: Presentazione sulle procedure avanzate IT e educazione civica. Spiega al pubblico che possono navigare tra le slide in modo flessibile usando la dashboard o le parole chiave.",
+            "SLIDE 2: Near Miss & LOTO. Spiega la Piramide di Heinrich per i quasi-incidenti. Descrivi l'isolamento elettrico LOTO: lucchetto e cartellino sono salvavita prima di operare nei rack.",
+            "SLIDE 3: Smart Working. Obbligo bilaterale datore/lavoratore (L. 81/2017). Vietata la postura scorretta dal divano; fondamentale il diritto alla disconnessione contro il burnout.",
+            "SLIDE 4: Igiene & CEM. Evidenzia la contaminazione estrema di tastiere/mouse. Spiega che i CEM di UPS sono non ionizzanti, ma richiedono 1,5 metri di distanza cautelare posteriore.",
+            "SLIDE 5: Sanzioni & Art. 20. La sicurezza è legge dello Stato. Il lavoratore che rimuove griglie o carter PC commette reato penale punibile con arresto, oltre a rischiare il licenziamento.",
+            "SLIDE 6: 10 Regole d'Oro. Regole pratiche quotidiane. Focalizzati sul Cable Management anti-inciampo e sul diritto/dovere alla pausa VDT di 15 minuti ogni 2 ore.",
+            "SLIDE 7: DVR & Gerarchia. Il DVR analizza i rischi e pianifica le tutele. Sottolinea che i DPI (cuffie antirumore in server room) sono forniti solo come estrema risorsa se la protezione collettiva fallisce.",
+            "SLIDE 8: Layout, UPS & Incendi. Gommatura e canaline cavi a terra per evacuazioni disabili. Pesi elevati degli UPS (ernie). Spegnimento incendi IT solo per soffocamento con estintori a CO2.",
+            "SLIDE 9: Cyber-Safety. Convergenza sicurezza logica e incolumità fisica. Il Secure Coding (norme OWASP) protegge infrastrutture critiche e ospedali, configurandosi come dovere civico etico."
+        ];
+
+        // Initialize presentation
+        window.addEventListener('load', () => {
+            currentSlideIndex = 0;
+            renderSlide(currentSlideIndex);
+            buildDashboardGrid();
+            setupKeyboardControls();
+            setupSwipeGestures();
+            setupWhiteboard();
+            
+            // Add click listeners to all slide images to trigger 3D Flip
+            document.querySelectorAll('.slide-image').forEach(img => {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', (e) => {
+                    if (e.target.closest('.image-hotspot')) return;
+                    toggleFlip(img);
+                });
+            });
+        });
+
+        // Theme switching logic
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`theme-${theme}`).classList.add('active');
+        }
+
+        // Toggle Expandable Bullet Point (Accordion didattico)
+        function toggleBullet(el) {
+            // I punti sono visibili di default per massima fluidità
+        }
+
+        // 3D Flip Card Toggle (Super fast)
+        function toggleFlip(el) {
+            const visual = el.closest('.slide-visual');
+            if (visual) {
+                visual.classList.toggle('flipped');
+            }
+        }
+
+        // Go to specific slide smoothly (internal links support)
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlideIndex = index;
+                renderSlide(currentSlideIndex);
+                
+                document.getElementById('dashboard-overlay').classList.remove('active');
+            }
+        }
+
+        // Floating Reaction Engine (Fast particles)
+        function spawnEmoji(emoji) {
+            const activeCard = document.getElementById(`slide-${currentSlideIndex}`);
+            if (!activeCard) return;
+            
+            const visualFrame = activeCard.querySelector('.slide-visual');
+            const rect = visualFrame.getBoundingClientRect();
+            
+            const emojiEl = document.createElement('div');
+            emojiEl.className = 'floating-emoji';
+            emojiEl.textContent = emoji;
+            
+            const randomX = Math.random() * (rect.width - 50) + 25;
+            const wobbleDeg = (Math.random() * 20 - 10) + 'deg';
+            
+            emojiEl.style.left = (rect.left + randomX) + 'px';
+            emojiEl.style.top = (rect.bottom - 30) + 'px';
+            emojiEl.style.setProperty('--emoji-wobble-deg', wobbleDeg);
+            
+            document.body.appendChild(emojiEl);
+            
+            setTimeout(() => {
+                emojiEl.remove();
+            }, 1000);
+        }
+
+        // Slide rendering core
+        function renderSlide(index) {
+            document.querySelectorAll('.slide-card').forEach(slide => {
+                slide.classList.remove('active');
+                const visual = slide.querySelector('.slide-visual');
+                if (visual) visual.classList.remove('flipped');
+            });
+
+            const activeSlide = document.getElementById(`slide-${index}`);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+                
+                const bullets = activeSlide.querySelectorAll('.bullet-item');
+                bullets.forEach((bullet, i) => {
+                    bullet.classList.remove('expanded');
+                });
+            }
+
+            // Update footer display
+            const friendlyIndex = index + 1;
+            document.getElementById('slide-counter-display').textContent = `${friendlyIndex} / ${totalSlides}`;
+
+            // Update Presenter sidebar elements
+            document.getElementById('speaker-notes').textContent = speakerNotes[index] || "Nessuna nota presente.";
+            renderChecklist(index);
+
+            if (autoplayInterval) {
+                resetAutoplayTimer();
+            }
+        }
+
+        // Navigation controls
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                renderSlide(currentSlideIndex);
+            } else {
+                currentSlideIndex = 0;
+                renderSlide(currentSlideIndex);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide(currentSlideIndex);
+            } else {
+                currentSlideIndex = totalSlides - 1;
+                renderSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard controls
+        function setupKeyboardControls() {
+            document.addEventListener('keydown', (e) => {
+                if (whiteboardActive) return; 
+                if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+                    nextSlide();
+                } else if (e.key === "ArrowLeft" || e.key === "Backspace" || e.key === "PageUp") {
+                    prevSlide();
+                } else if (e.key === "Escape") {
+                    document.getElementById('dashboard-overlay').classList.remove('active');
+                    document.getElementById('presenter-pane').classList.remove('active');
+                    closePopup();
+                }
+            });
+        }
+
+        // Mobile Swipe controls
+        function setupSwipeGestures() {
+            let touchStartX = 0;
+            let touchEndX = 0;
+            const mainEl = document.querySelector('main');
+
+            mainEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            mainEl.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const threshold = 50;
+                if (touchEndX < touchStartX - threshold) {
+                    nextSlide();
+                } else if (touchEndX > touchStartX + threshold) {
+                    prevSlide();
+                }
+            }
+        }
+
+        // Dashboard/Overview Panel
+        function toggleDashboard() {
+            const overlay = document.getElementById('dashboard-overlay');
+            overlay.classList.toggle('active');
+            
+            document.querySelectorAll('.thumb-card').forEach((card, idx) => {
+                card.classList.toggle('active', idx === currentSlideIndex);
+            });
+        }
+
+        function buildDashboardGrid() {
+            const grid = document.getElementById('dashboard-grid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                let title = "Slide " + (i + 1);
+                let imgPath = slideImages[i];
+                
+                const card = document.getElementById(`slide-${i}`);
+                if (card) {
+                    const titleEl = card.querySelector('.slide-title');
+                    if (titleEl) title = titleEl.textContent;
+                }
+
+                const thumb = document.createElement('div');
+                thumb.className = 'thumb-card';
+                thumb.innerHTML = `
+                    <div class="thumb-img">
+                        <img src="${imgPath}" alt="${title}" onerror="this.src=slideImages[0]">
+                    </div>
+                    <div class="thumb-title">${title}</div>
+                `;
+                thumb.onclick = () => {
+                    currentSlideIndex = i;
+                    renderSlide(i);
+                    toggleDashboard();
+                };
+                grid.appendChild(thumb);
+            }
+        }
+
+        // Speaker view pane toggler
+        function togglePresenterPane() {
+            const pane = document.getElementById('presenter-pane');
+            const btn = document.getElementById('btn-speaker');
+            pane.classList.toggle('active');
+            btn.classList.toggle('active');
+        }
+
+        // Renders active slide checklist inside presenter view
+        function renderChecklist(slideIdx) {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+            
+            const checks = slideChecklists[slideIdx] || [];
+            checks.forEach((check, i) => {
+                const item = document.createElement('div');
+                item.className = 'checklist-item';
+                item.innerHTML = `
+                    <div class="check-circle">✓</div>
+                    <div class="check-text">${check}</div>
+                `;
+                item.onclick = () => {
+                    item.classList.toggle('checked');
+                };
+                container.appendChild(item);
+            });
+        }
+
+        // Virtual Laser Pointer
+        function toggleLaserPointer() {
+            laserActive = !laserActive;
+            const btn = document.getElementById('btn-laser');
+            btn.classList.toggle('active', laserActive);
+            
+            if (laserActive) {
+                document.body.classList.add('laser-active');
+                document.addEventListener('mousemove', updateLaserPosition);
+            } else {
+                document.body.classList.remove('laser-active');
+                document.removeEventListener('mousemove', updateLaserPosition);
+                document.getElementById('laser-dot').style.opacity = 0;
+            }
+        }
+
+        function updateLaserPosition(e) {
+            const dot = document.getElementById('laser-dot');
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            dot.style.opacity = 1;
+        }
+
+        // Interactive Whiteboard (Canvas Layer)
+        function toggleWhiteboard() {
+            whiteboardActive = !whiteboardActive;
+            const overlay = document.getElementById('whiteboard-overlay');
+            const btn = document.getElementById('btn-draw');
+            overlay.classList.toggle('active', whiteboardActive);
+            btn.classList.toggle('active', whiteboardActive);
+
+            if (whiteboardActive) {
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+            } else {
+                window.removeEventListener('resize', resizeCanvas);
+            }
+        }
+
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let strokeColor = 'hsl(190, 100%, 55%)';
+
+        function setupWhiteboard() {
+            const canvas = document.getElementById('draw-canvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                [lastX, lastY] = [e.clientX, e.clientY];
+            });
+
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', () => isDrawing = false);
+            canvas.addEventListener('mouseout', () => isDrawing = false);
+
+            canvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                const touch = e.touches[0];
+                [lastX, lastY] = [touch.clientX, touch.clientY];
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const touch = e.touches[0];
+                const ctx = canvas.getContext('2d');
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(touch.clientX, touch.clientY);
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                [lastX, lastY] = [touch.clientX, touch.clientY];
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => isDrawing = false);
+        }
+
+        function resizeCanvas() {
+            const canvas = document.getElementById('draw-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            clearCanvas();
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const canvas = document.getElementById('draw-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(e.clientX, e.clientY);
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            [lastX, lastY] = [e.clientX, e.clientY];
+        }
+
+        function setDrawColor(color) {
+            strokeColor = color;
+            document.querySelectorAll('.canvas-tool-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(color)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function clearCanvas() {
+            const canvas = document.getElementById('draw-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Text-to-Speech Narrator in Italiano
+        function speakSlideText() {
+            window.speechSynthesis.cancel();
+            
+            const activeCard = document.getElementById(`slide-${currentSlideIndex}`);
+            if (!activeCard) return;
+
+            const title = activeCard.querySelector('.slide-title')?.textContent || '';
+            const subtitle = activeCard.querySelector('.slide-subtitle')?.textContent || '';
+            const bullets = Array.from(activeCard.querySelectorAll('.bullet-text')).map(b => b.textContent).join('. ');
+
+            const textToSpeak = `${title}. ${subtitle}. ${bullets}`;
+            
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'it-IT';
+            utterance.rate = 1.05; 
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Autoplay logic
+        function toggleAutoplay() {
+            const btn = document.getElementById('btn-play');
+            
+            if (autoplayInterval) {
+                clearInterval(autoplayInterval);
+                autoplayInterval = null;
+                btn.classList.remove('active');
+                document.getElementById('progress-fill').style.width = '0%';
+                cancelAnimationFrame(progressAnimation);
+            } else {
+                btn.classList.add('active');
+                startAutoplayTimer();
+            }
+        }
+
+        function startAutoplayTimer() {
+            autoplayStart = Date.now();
+            animateProgressBar();
+            
+            autoplayInterval = setInterval(() => {
+                nextSlide();
+                autoplayStart = Date.now();
+            }, autoplayDuration);
+        }
+
+        function resetAutoplayTimer() {
+            clearInterval(autoplayInterval);
+            cancelAnimationFrame(progressAnimation);
+            startAutoplayTimer();
+        }
+
+        function animateProgressBar() {
+            const fill = document.getElementById('progress-fill');
+            const elapsed = Date.now() - autoplayStart;
+            const pct = Math.min(100, (elapsed / autoplayDuration) * 100);
+            
+            fill.style.width = `${pct}%`;
+            
+            if (autoplayInterval) {
+                progressAnimation = requestAnimationFrame(animateProgressBar);
+            }
+        }
+
+        // ============================================================
+        // MODAL INTERACTIVE POPUPS SYSTEM
+        // ============================================================
+        function openPopup(title, bodyHtml) {
+            document.getElementById('popup-title-text').innerHTML = title;
+            document.getElementById('popup-body-content').innerHTML = bodyHtml;
+            document.getElementById('ios-popup-container').classList.add('active');
+        }
+
+        function closePopup() {
+            document.getElementById('ios-popup-container').classList.remove('active');
+        }
+
+        // ============================================================
+        // INTERACTIVE RISK CALCULATOR ENGINE (R = P x G)
+        // ============================================================
+        function openRiskCalculator() {
+            const calcHtml = `
+                <div class="risk-calc-box" style="color:white;">
+                    <p style="font-size:12.5px; margin-bottom:12px; font-weight:600; color:var(--text-muted);">Calcola numericamente l'indice di rischio ai sensi del D.Lgs. 81/08.</p>
+                    <div style="margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px; font-size:13px;">
+                            <span>Probabilità (P):</span>
+                            <span id="calc-p-val" style="color:var(--primary-blue-light); font-weight:800;">2</span>
+                        </div>
+                        <input type="range" min="1" max="4" value="2" style="width:100%; accent-color:var(--primary-blue-light);" id="calc-p-slider" oninput="updateRiskCalc()">
+                        <div style="display:flex; justify-content:space-between; font-size:9px; color:var(--text-muted); font-weight:700; margin-top:2px;">
+                            <span>1 (Lieve)</span>
+                            <span>2 (Medio)</span>
+                            <span>3 (Frequente)</span>
+                            <span>4 (Certo)</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:16px;">
+                        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px; font-size:13px;">
+                            <span>Gravità (G):</span>
+                            <span id="calc-g-val" style="color:var(--accent-orange-light); font-weight:800;">2</span>
+                        </div>
+                        <input type="range" min="1" max="4" value="2" style="width:100%; accent-color:var(--accent-orange-light);" id="calc-g-slider" oninput="updateRiskCalc()">
+                        <div style="display:flex; justify-content:space-between; font-size:9px; color:var(--text-muted); font-weight:700; margin-top:2px;">
+                            <span>1 (Lievi)</span>
+                            <span>2 (Medie)</span>
+                            <span>3 (Gravi)</span>
+                            <span>4 (Fatali)</span>
+                        </div>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.3); border:1.5px solid var(--primary-blue-light); padding:10px; border-radius:10px; text-align:center;">
+                        <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.05em;">Indice di Rischio (R = P x G)</div>
+                        <div id="calc-result-num" style="font-size:36px; font-weight:800; color:var(--primary-blue-light); line-height:1.2; margin:2px 0;">4</div>
+                        <div id="calc-result-badge" style="display:inline-block; padding:3px 10px; border-radius:12px; font-weight:800; font-size:10px; color:white; background:#eab308; margin-bottom:6px;">RISCHIO MODERATO (4)</div>
+                        <p id="calc-result-action" style="font-size:11.5px; font-weight:600; line-height:1.35; color:white;">Azioni preventive raccomandate e formazione del personale.</p>
+                    </div>
+                </div>
+            `;
+            openPopup("🧮 Calcolatore Rischio R = P x G", calcHtml);
+            setTimeout(updateRiskCalc, 50);
+        }
+
+        function updateRiskCalc() {
+            const pInput = document.getElementById('calc-p-slider');
+            const gInput = document.getElementById('calc-g-slider');
+            if (!pInput || !gInput) return;
+            
+            const p = parseInt(pInput.value);
+            const g = parseInt(gInput.value);
+            const r = p * g;
+            
+            document.getElementById('calc-p-val').textContent = p;
+            document.getElementById('calc-g-val').textContent = g;
+            document.getElementById('calc-result-num').textContent = r;
+            
+            const badge = document.getElementById('calc-result-badge');
+            const action = document.getElementById('calc-result-action');
+            
+            if (r <= 2) {
+                badge.textContent = `RISCHIO LIEVE (${r})`;
+                badge.style.background = '#10b981';
+                action.textContent = "Rischio trascurabile. Mantenere le misure di controllo esistenti e monitorare periodicamente.";
+            } else if (r <= 4) {
+                badge.textContent = `RISCHIO MODERATO (${r})`;
+                badge.style.background = '#eab308';
+                action.textContent = "Pianificare azioni correttive nel medio termine. Richiesta formazione base delle risorse IT.";
+            } else if (r <= 8) {
+                badge.textContent = `RISCHIO SIGNIFICATIVO (${r})`;
+                badge.style.background = '#f97316';
+                action.textContent = "Intervento correttivo necessario a breve termine. Eseguire manutenzione e aggiornare DPI specifici.";
+            } else {
+                badge.textContent = `RISCHIO ELEVATO / GRAVE (${r})`;
+                badge.style.background = '#ef4444';
+                action.textContent = "Intervento IMMEDIATO richiesto! Sospendere l'attività nei locali finché il rischio non viene mitigato.";
+            }
+        }
+    </script>
+</body>
+</html>
